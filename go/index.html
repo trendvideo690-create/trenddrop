@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer-when-downgrade">
+  <title>TrendDrop — opening Temu…</title>
+  <link rel="icon" href="../images/brand/favicon.ico" sizes="any">
+  <style>
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #171717; color: #fff;
+           font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; text-align: center; padding: 24px; }
+    img { width: 96px; height: 96px; border-radius: 50%; box-shadow: 0 0 40px rgba(255,107,0,.45); }
+    h1 { font-size: 20px; margin: 18px 0 6px; }
+    p { color: rgba(255,255,255,.65); font-size: 14px; margin: 0 0 18px; max-width: 360px; }
+    a.btn { display: inline-block; background: #FF6B00; color: #fff; text-decoration: none; font-weight: 800; padding: 14px 24px; border-radius: 14px; }
+    small { display: block; margin-top: 18px; color: rgba(255,255,255,.4); font-size: 12px; max-width: 360px; }
+  </style>
+</head>
+<body>
+  <main>
+    <img src="../images/brand/logo-160.webp" alt="TrendDrop">
+    <h1 id="t">Opening Temu…</h1>
+    <p id="d">Taking you to the product page.</p>
+    <a class="btn" id="b" href="../">Open TrendDrop</a>
+    <small>Affiliate disclosure: We may earn a commission from qualifying purchases made through our links.</small>
+  </main>
+  <script>
+  (async () => {
+    // Accepts  go/?002  go/?p=002  go/?id=2
+    const q = location.search.replace(/^\?/, "");
+    const m = new URLSearchParams(q);
+    const raw = (m.get("p") || m.get("id") || q).replace(/\D/g, "");
+    const home = "../" + (raw ? "?p=" + raw.padStart(3, "0") : "");
+    try {
+      if (!raw) throw 0;
+      const d = await (await fetch("../data/products.json", { cache: "no-cache" })).json();
+      const p = (d.products || []).find((x) => parseInt(x.id, 10) === parseInt(raw, 10) && x.status === "Published");
+      if (!p) throw 0;
+      document.getElementById("t").textContent = "Opening " + p.name + "…";
+      const b = document.getElementById("b"); b.href = p.affiliateUrl; b.textContent = "Continue to Temu";
+      location.replace(p.affiliateUrl);
+    } catch (_) {
+      document.getElementById("t").textContent = "Product not found";
+      document.getElementById("d").textContent = "Browse all products on TrendDrop.";
+      location.replace(home.startsWith("../?p=") ? "../" : home);
+    }
+  })();
+  </script>
+</body>
+</html>

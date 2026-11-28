@@ -253,3 +253,11 @@ button, input { font: inherit; color: inherit; }
 .tsearch__btn { flex: 0 0 42px; width: 42px; height: 42px; border: 0; border-radius: 12px; background: var(--orange); cursor: pointer; display: grid; place-items: center; box-shadow: 0 6px 16px rgba(255, 107, 0, .35); }
 .tsearch__btn svg { width: 20px; height: 20px; fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; }
 .tsearch.open .tsearch__btn svg { stroke: #fff; }
+
+.card__img { display: block; text-decoration: none; }
+.card__go {
+  position: absolute; right: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 6px;
+  height: 32px; padding: 0 12px; border-radius: 10px; background: var(--orange); color: #fff; font-size: 12.5px; font-weight: 800;
+  box-shadow: 0 6px 16px rgba(255, 107, 0, .4);
+}
+.card__go svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }

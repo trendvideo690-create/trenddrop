@@ -92,7 +92,8 @@
     const extra = (p.gallery || []).length;
     return `
       <article class="card" id="p-${esc(p.id)}" style="animation-delay:${Math.min(i, 8) * 60}ms">
-        <button class="card__img" type="button" data-open="${esc(p.id)}" aria-label="View details: ${esc(p.name)}">
+        <a class="card__img" href="${esc(p.affiliateUrl)}" target="_blank" rel="sponsored nofollow noopener" data-shop="${esc(p.id)}"
+           aria-label="Shop ${esc(p.name)} on Temu" ${unavailable ? 'aria-disabled="true" tabindex="-1" onclick="return false"' : ""}>
           ${img}
           <div class="card__badges">
             <span class="badge-id" aria-label="Product number ${esc(p.id)}">${esc(p.id)}</span>
@@ -101,8 +102,8 @@
               ${p.featured ? `<span class="badge-trend">🔥 Trending</span>` : ""}
             </div>
           </div>
-          ${extra ? `<span class="card__more">+${extra} photos</span>` : ""}
-        </button>
+          ${unavailable ? "" : `<span class="card__go">Tap to shop on Temu ${arrow}</span>`}
+        </a>
         <div class="card__body">
           <span class="tag">${esc(p.category)}</span>
           <h3 class="card__title">${esc(p.name)}</h3>
@@ -114,7 +115,7 @@
               ${unavailable ? "Currently unavailable" : `${esc(p.buttonText || "Shop Now")} ${arrow}`}
             </a>
             <p class="note">Check current price on Temu.</p>
-            <button class="link-more" type="button" data-open="${esc(p.id)}">View details</button>
+            <button class="link-more" type="button" data-open="${esc(p.id)}">View details${extra ? ` · ${extra + 1} photos` : ""}</button>
           </div>
         </div>
       </article>`;
