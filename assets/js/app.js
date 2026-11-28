@@ -187,6 +187,7 @@
     const c = u.get("cat");
     if (c) state.cat = [ "All Products", ...CATEGORIES ].find((x) => slug(x) === c) || "All Products";
     el.q.value = state.q;
+    if (state.q) document.getElementById("tsearch")?.classList.add("open");
   }
   function writeUrl() {
     const u = new URLSearchParams();
@@ -207,6 +208,19 @@
     }
   }
 
+  /* ---------- top-bar search toggle */
+  const ts = $("#tsearch"), tsBtn = $("#tsearch-btn");
+  const setSearch = (open) => {
+    ts.classList.toggle("open", open); tsBtn.setAttribute("aria-expanded", String(open));
+    if (open) setTimeout(() => el.q.focus(), 50);
+  };
+  tsBtn.addEventListener("click", () => {
+    const open = !ts.classList.contains("open");
+    if (!open && state.q) { el.q.value = ""; state.q = ""; render(); writeUrl(); }
+    setSearch(open);
+  });
+  el.q.addEventListener("blur", () => { if (!state.q) setTimeout(() => setSearch(false), 150); });
+
   /* ---------- events */
   let searchTimer;
   el.q.addEventListener("input", () => {
@@ -216,7 +230,7 @@
     if (state.q) searchTimer = setTimeout(() => track(`search/${state.q.toLowerCase()}`, "Search"), 1200);
   });
   el.q.addEventListener("keydown", (e) => {
-    if (e.key === "Enter") { el.q.blur(); document.getElementById("catalog").scrollIntoView({ behavior: "smooth" }); }
+    if (e.key === "Enter") { el.q.blur(); document.getElementById("results-title").scrollIntoView({ behavior: "smooth", block: "start" }); }
   });
   el.clear.addEventListener("click", () => { el.q.value = ""; state.q = ""; render(); writeUrl(); el.q.focus(); });
   $("#reset").addEventListener("click", () => { el.q.value = ""; state.q = ""; state.cat = "All Products"; render(); writeUrl(); });

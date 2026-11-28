@@ -36,26 +36,28 @@
         <img class="brand__logo" src="images/brand/logo-160.webp" alt="" width="40" height="40">
         <span class="brand__name">Trend<b>Drop</b></span>
       </a>
-      <span class="topbar__tag">Viral Finds</span>
+      <div class="tsearch" id="tsearch">
+        <form class="tsearch__form" role="search" onsubmit="return false">
+          <label class="sr-only" for="q">Search products</label>
+          <input id="q" type="search" inputmode="search" autocomplete="off" enterkeyhint="search" placeholder="Product name or number, e.g. 002">
+          <button class="search__clear" type="button" aria-label="Clear search" hidden>&times;</button>
+        </form>
+        <button class="tsearch__btn" type="button" id="tsearch-btn" aria-label="Search products" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        </button>
+      </div>
     </div>
   </header>
 
   <section class="hero">
     <div class="hero__glow" aria-hidden="true"></div>
     <div class="wrap hero__inner">
-      <img class="hero__logo" src="images/brand/logo-480.webp" alt="TrendDrop logo" width="150" height="150" fetchpriority="high">
+      <img class="hero__logo" src="images/brand/logo-480.webp" alt="TrendDrop logo" width="88" height="88" fetchpriority="high">
       <h1 class="hero__title">TrendDrop <span>|</span> Viral Finds</h1>
       <p class="hero__slogan">Find it. Love it. Shop it.</p>
       <p class="hero__desc">Discover trending products, smart finds and everyday essentials.</p>
 
-      <form class="search" role="search" onsubmit="return false">
-        <svg class="search__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-        <label class="sr-only" for="q">Search products</label>
-        <input id="q" type="search" inputmode="search" autocomplete="off" enterkeyhint="search"
-               placeholder="Search by product name or number..." aria-describedby="search-hint">
-        <button class="search__clear" type="button" aria-label="Clear search" hidden>&times;</button>
-      </form>
-      <p class="hero__hint" id="search-hint">Saw a product in our video? Type its number, e.g. <button type="button" class="chip-link" data-q="002">002</button></p>
+
     </div>
   </section>
 
