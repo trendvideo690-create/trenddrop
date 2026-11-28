@@ -1,0 +1,72 @@
+{
+  "settings": {
+    "storeName": "TrendDrop | Viral Finds",
+    "marketplace": "Temu",
+    "showPrices": false
+  },
+  "products": [
+    {
+      "id": "001",
+      "name": "Cozy Winter Dog Jacket",
+      "category": "Pets",
+      "description": "Keep your furry friend warm, comfortable and stylish during chilly winter walks. A cozy winter jacket with a built-in harness.",
+      "highlights": [
+        "Cozy winter design",
+        "Built-in harness",
+        "Convenient zipper",
+        "Stylish look"
+      ],
+      "options": null,
+      "image": "images/products/001-cozy-winter-dog-jacket-1.webp",
+      "gallery": [
+        "images/products/001-cozy-winter-dog-jacket-2.webp",
+        "images/products/001-cozy-winter-dog-jacket-3.webp",
+        "images/products/001-cozy-winter-dog-jacket-4.webp",
+        "images/products/001-cozy-winter-dog-jacket-5.webp",
+        "images/products/001-cozy-winter-dog-jacket-6.webp"
+      ],
+      "imageAlt": "Two small dogs wearing pink and blue winter jackets with built-in harness",
+      "affiliateUrl": "https://temu.to/k/ef96ikm6nub",
+      "buttonText": "Shop Now",
+      "dateAdded": "2026-11-27",
+      "status": "Published",
+      "featured": false,
+      "isNew": false,
+      "sortOrder": null
+    },
+    {
+      "id": "002",
+      "name": "Cozy Plush Pet Cave Bed",
+      "category": "Pets",
+      "description": "Your pet just got a luxury apartment! A soft, fluffy and cozy little hideaway for cats and small dogs.",
+      "highlights": [
+        "Soft plush fabric",
+        "Cozy semi-enclosed design",
+        "Comfortable cushioned base",
+        "Available in three sizes"
+      ],
+      "options": {
+        "label": "Available sizes",
+        "values": [
+          "M — 45 × 35 × 17 cm · up to 3 kg",
+          "L — 55 × 40 × 20 cm · up to 5 kg",
+          "XL — 60 × 45 × 23 cm · up to 8 kg"
+        ]
+      },
+      "image": "images/products/002-cozy-plush-pet-cave-bed.webp",
+      "gallery": [
+        "images/products/002-cozy-plush-pet-cave-bed-2.webp",
+        "images/products/002-cozy-plush-pet-cave-bed-3.webp",
+        "images/products/002-cozy-plush-pet-cave-bed-4.webp"
+      ],
+      "imageAlt": "Brown plush pet cave bed with a small dog inside",
+      "affiliateUrl": "https://temu.to/k/ejxrt6qdnqk",
+      "buttonText": "Shop Now",
+      "dateAdded": "2026-11-28",
+      "status": "Published",
+      "featured": true,
+      "isNew": true,
+      "sortOrder": null
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>TrendDrop | Discover Viral Products &amp; Smart Finds</title>
+  <meta name="description" content="Discover trending products, cozy pet essentials, smart gadgets and everyday must-haves with TrendDrop.">
+  <meta name="theme-color" content="#171717">
+  <link rel="canonical" href="https://trendvideo690-create.github.io/trenddrop/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TrendDrop">
+  <meta property="og:title" content="TrendDrop | Discover Viral Products &amp; Smart Finds">
+  <meta property="og:description" content="Discover trending products, cozy pet essentials, smart gadgets and everyday must-haves with TrendDrop.">
+  <meta property="og:url" content="https://trendvideo690-create.github.io/trenddrop/">
+  <meta property="og:image" content="https://trendvideo690-create.github.io/trenddrop/images/brand/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="TrendDrop | Discover Viral Products &amp; Smart Finds">
+  <meta name="twitter:description" content="Discover trending products, cozy pet essentials, smart gadgets and everyday must-haves with TrendDrop.">
+  <meta name="twitter:image" content="https://trendvideo690-create.github.io/trenddrop/images/brand/og-image.jpg">
+  <link rel="icon" href="images/brand/favicon.ico" sizes="any">
+  <link rel="icon" href="images/brand/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="images/brand/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preload" href="assets/fonts/montserrat-latin.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="data/products.json" as="fetch" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip" href="#catalog">Skip to products</a>
+
+  <header class="topbar" id="top">
+    <div class="wrap topbar__inner">
+      <a class="brand" href="./" aria-label="TrendDrop home">
+        <img class="brand__logo" src="images/brand/logo-160.webp" alt="" width="40" height="40">
+        <span class="brand__name">Trend<b>Drop</b></span>
+      </a>
+      <span class="topbar__tag">Viral Finds</span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero__glow" aria-hidden="true"></div>
+    <div class="wrap hero__inner">
+      <img class="hero__logo" src="images/brand/logo-480.webp" alt="TrendDrop logo" width="150" height="150" fetchpriority="high">
+      <h1 class="hero__title">TrendDrop <span>|</span> Viral Finds</h1>
+      <p class="hero__slogan">Find it. Love it. Shop it.</p>
+      <p class="hero__desc">Discover trending products, smart finds and everyday essentials.</p>
+
+      <form class="search" role="search" onsubmit="return false">
+        <svg class="search__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <label class="sr-only" for="q">Search products</label>
+        <input id="q" type="search" inputmode="search" autocomplete="off" enterkeyhint="search"
+               placeholder="Search by product name or number..." aria-describedby="search-hint">
+        <button class="search__clear" type="button" aria-label="Clear search" hidden>&times;</button>
+      </form>
+      <p class="hero__hint" id="search-hint">Saw a product in our video? Type its number, e.g. <button type="button" class="chip-link" data-q="002">002</button></p>
+    </div>
+  </section>
+
+  <main class="wrap" id="catalog">
+    <nav class="cats" aria-label="Categories">
+      <div class="cats__scroll" id="cats" role="tablist"></div>
+    </nav>
+
+    <aside class="disclosure" role="note">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.4"/></svg>
+      <p><strong>Affiliate disclosure:</strong> We may earn a commission from qualifying purchases made through our links.</p>
+    </aside>
+
+    <div class="results">
+      <h2 class="results__title" id="results-title">All Products</h2>
+      <span class="results__count" id="results-count" aria-live="polite"></span>
+    </div>
+
+    <div class="grid" id="grid" aria-live="polite">
+      <div class="card card--skeleton"></div><div class="card card--skeleton"></div>
+    </div>
+
+    <div class="empty" id="empty" hidden>
+      <div class="empty__icon" aria-hidden="true">🔍</div>
+      <h3>No products found</h3>
+      <p>Check the product number from the video (for example <b>002</b>) or try another word.</p>
+      <button type="button" class="btn btn--ghost" id="reset">Show all products</button>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <div class="footer__brand">
+        <img src="images/brand/logo-160.webp" alt="" width="44" height="44" loading="lazy">
+        <span>Trend<b>Drop</b></span>
+      </div>
+      <p>TrendDrop is an independent product discovery platform. Purchases, payments, shipping and returns are handled by the respective marketplace or seller.</p>
+      <p>TrendDrop is not affiliated with, endorsed by or an official store of Temu. Prices and availability may change — check current price on Temu.</p>
+      <p class="footer__small">Affiliate disclosure: We may earn a commission from qualifying purchases made through our links. &copy; <span id="year">2026</span> TrendDrop. No cookies, no account required.</p>
+    </div>
+  </footer>
+
+  <dialog class="modal" id="modal" aria-labelledby="m-title">
+    <div class="modal__box">
+      <button class="modal__close" type="button" aria-label="Close" data-close>&times;</button>
+      <div class="modal__media" id="m-media"></div>
+      <div class="modal__body">
+        <div class="modal__meta"><span class="badge-id" id="m-id"></span><span class="tag" id="m-cat"></span></div>
+        <h3 class="modal__title" id="m-title"></h3>
+        <p class="modal__desc" id="m-desc"></p>
+        <ul class="ticks" id="m-highlights"></ul>
+        <div class="opts" id="m-opts"></div>
+        <a class="btn btn--primary btn--block" id="m-shop" href="#" target="_blank" rel="sponsored nofollow noopener">Shop Now</a>
+        <p class="note">Check current price on Temu. You will be redirected to Temu.</p>
+        <button class="btn btn--ghost btn--block" type="button" id="m-copy">Copy link to this product</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript><p class="wrap" style="padding:24px">Please enable JavaScript to browse TrendDrop products.</p></noscript>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>TrendDrop — Product Builder</title>
+  <link rel="icon" href="images/brand/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    body { background: var(--bg); }
+    .adm { width: min(880px, 100% - 32px); margin: 28px auto 60px; }
+    .adm h1 { font-size: 26px; margin: 0 0 4px; }
+    .adm p.lead { color: var(--muted); margin: 0 0 22px; }
+    .panel { background: #fff; border-radius: 20px; padding: 22px; box-shadow: var(--shadow-sm); margin-bottom: 18px; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    label { display: grid; gap: 6px; font-weight: 700; font-size: 13px; margin-bottom: 14px; }
+    input, select, textarea { border: 1.5px solid var(--line); border-radius: 12px; padding: 11px 12px; font: inherit; font-weight: 500; font-size: 15px; background: #fff; }
+    textarea { min-height: 90px; resize: vertical; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--orange); }
+    .checks { display: flex; gap: 18px; flex-wrap: wrap; margin-bottom: 14px; }
+    .checks label { display: flex; align-items: center; gap: 8px; margin: 0; }
+    pre { background: var(--dark); color: #f5f5f5; padding: 16px; border-radius: 14px; overflow: auto; font-size: 13px; max-height: 420px; }
+    .list td, .list th { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); font-size: 14px; }
+    .list { width: 100%; border-collapse: collapse; }
+    .st { font-weight: 700; font-size: 12px; padding: 3px 8px; border-radius: 8px; background: var(--bg); }
+    @media (max-width: 640px) { .row { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<div class="adm">
+  <h1>TrendDrop · Product Builder</h1>
+  <p class="lead">Fill in the form → copy the generated block → paste it into <b>data/products.json</b> (inside the <code>"products"</code> list). Nothing on this page is saved or sent anywhere.</p>
+
+  <div class="panel">
+    <h3 style="margin-top:0">Current catalog</h3>
+    <table class="list" id="list"><tr><td>Loading…</td></tr></table>
+  </div>
+
+  <div class="panel">
+    <div class="row">
+      <label>Product ID (next free number)<input id="f-id" readonly></label>
+      <label>Date added<input id="f-date" type="date"></label>
+    </div>
+    <label>Product name<input id="f-name" placeholder="e.g. Portable Mini Blender"></label>
+    <div class="row">
+      <label>Category
+        <select id="f-cat">
+          <option>Pets</option><option>Home &amp; Living</option><option>Gadgets &amp; Electronics</option><option>Kitchen Essentials</option>
+          <option>Beauty &amp; Lifestyle</option><option>Automotive</option><option>Outdoor &amp; Travel</option><option>Seasonal Finds</option>
+        </select>
+      </label>
+      <label>Status
+        <select id="f-status"><option>Draft</option><option selected>Published</option><option>Hidden</option><option>Unavailable</option></select>
+      </label>
+    </div>
+    <label>Short description<textarea id="f-desc" placeholder="One or two selling sentences in English"></textarea></label>
+    <label>Highlights (one per line)<textarea id="f-hl" placeholder="Soft plush fabric&#10;Machine washable"></textarea></label>
+    <label>Options / sizes (optional, one per line, e.g. “M — 45 × 35 × 17 cm”)<textarea id="f-opts"></textarea></label>
+    <label>Temu affiliate link<input id="f-url" placeholder="https://temu.to/k/..."></label>
+    <label>Main image file name (upload to images/products/)<input id="f-img" placeholder="003-portable-mini-blender.webp"></label>
+    <div class="checks">
+      <label><input type="checkbox" id="f-new" checked> Mark as NEW</label>
+      <label><input type="checkbox" id="f-feat"> Trending Now</label>
+    </div>
+    <pre id="out"></pre>
+    <button class="btn btn--primary" id="copy" type="button">Copy product block</button>
+  </div>
+</div>
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const slug = (s) => s.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  $("#f-date").value = new Date().toISOString().slice(0, 10);
+  fetch("data/products.json", { cache: "no-cache" }).then((r) => r.json()).then((d) => {
+    const ps = d.products || [];
+    const next = String(Math.max(0, ...ps.map((p) => parseInt(p.id, 10) || 0)) + 1).padStart(3, "0");
+    $("#f-id").value = next;
+    $("#list").innerHTML = "<tr><th>ID</th><th>Name</th><th>Category</th><th>Status</th><th>Added</th></tr>" +
+      ps.slice().sort((a, b) => a.id < b.id ? 1 : -1).map((p) => `<tr><td>#${p.id}</td><td>${p.name}</td><td>${p.category}</td><td><span class="st">${p.status}</span></td><td>${p.dateAdded}</td></tr>`).join("");
+    build();
+  });
+  function build() {
+    const id = $("#f-id").value, name = $("#f-name").value.trim();
+    const lines = (s) => s.split("\n").map((x) => x.trim()).filter(Boolean);
+    const opts = lines($("#f-opts").value);
+    const img = $("#f-img").value.trim() || (id && name ? `${id}-${slug(name)}.webp` : "");
+    const obj = {
+      id, name, category: $("#f-cat").value, description: $("#f-desc").value.trim(),
+      highlights: lines($("#f-hl").value), options: opts.length ? { label: "Available sizes", values: opts } : null,
+      image: img ? `images/products/${img}` : "", gallery: [], imageAlt: name,
+      affiliateUrl: $("#f-url").value.trim(), buttonText: "Shop Now", dateAdded: $("#f-date").value,
+      status: $("#f-status").value, featured: $("#f-feat").checked, isNew: $("#f-new").checked, sortOrder: null
+    };
+    $("#out").textContent = JSON.stringify(obj, null, 2) + ",";
+  }
+  document.querySelectorAll("input, select, textarea").forEach((e) => e.addEventListener("input", build));
+  $("#copy").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText($("#out").textContent); $("#copy").textContent = "Copied ✓"; }
+    catch (_) { alert("Select the text and copy it manually."); }
+    setTimeout(() => $("#copy").textContent = "Copy product block", 1500);
+  });
+})();
+</script>
+</body>
+</html>
