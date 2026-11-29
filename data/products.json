@@ -67,6 +67,45 @@
       "featured": true,
       "isNew": true,
       "sortOrder": null
+    },
+    {
+      "id": "003",
+      "name": "Extra Thick Plush Dog Bed",
+      "category": "Pets",
+      "description": "An extra thick, ultra-soft plush bed with a double-sided cushion. A cozy place to sleep and relax for small, medium and large dogs, and cats too.",
+      "highlights": [
+        "Extra thick design",
+        "Ultra-soft plush",
+        "Double-sided cushion",
+        "For dogs of all sizes & cats"
+      ],
+      "options": {
+        "label": "Available sizes",
+        "values": [
+          "M — 60 × 40 cm · up to 13.3 kg",
+          "L — 90 × 45 cm · up to 22.5 kg",
+          "XL — 120 × 60 cm · up to 40 kg"
+        ]
+      },
+      "image": "images/products/003-extra-thick-plush-dog-bed-1.webp",
+      "gallery": [
+        "images/products/003-extra-thick-plush-dog-bed-2.webp",
+        "images/products/003-extra-thick-plush-dog-bed-3.webp",
+        "images/products/003-extra-thick-plush-dog-bed-4.webp",
+        "images/products/003-extra-thick-plush-dog-bed-5.webp",
+        "images/products/003-extra-thick-plush-dog-bed-6.webp",
+        "images/products/003-extra-thick-plush-dog-bed-7.webp",
+        "images/products/003-extra-thick-plush-dog-bed-8.webp",
+        "images/products/003-extra-thick-plush-dog-bed-9.webp"
+      ],
+      "imageAlt": "Golden retriever resting on an extra thick grey plush dog bed",
+      "affiliateUrl": "https://temu.to/k/ekd4ct5qgvv",
+      "buttonText": "Shop Now",
+      "dateAdded": "2026-11-29",
+      "status": "Published",
+      "featured": true,
+      "isNew": true,
+      "sortOrder": null
     }
   ]
 }
