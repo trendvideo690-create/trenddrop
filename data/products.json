@@ -106,6 +106,39 @@
       "featured": true,
       "isNew": true,
       "sortOrder": null
+    },
+    {
+      "id": "004",
+      "name": "Pet Grooming Gloves",
+      "category": "Pets",
+      "description": "Groom while you pet! Soft massage tips lift loose fur from dogs and cats, then simply peel the collected fur off the glove. Less fur on your clothes and sofa.",
+      "highlights": [
+        "Removes loose fur",
+        "Soft massage tips",
+        "Five-finger glove shape",
+        "For dogs & cats"
+      ],
+      "options": {
+        "label": "Details",
+        "values": [
+          "Size — 23 × 15 cm",
+          "Color — black & blue"
+        ]
+      },
+      "image": "images/products/004-pet-grooming-gloves-1.webp",
+      "gallery": [
+        "images/products/004-pet-grooming-gloves-2.webp",
+        "images/products/004-pet-grooming-gloves-3.webp",
+        "images/products/004-pet-grooming-gloves-4.webp"
+      ],
+      "imageAlt": "Blue and black pet grooming glove with a fluffy kitten",
+      "affiliateUrl": "https://temu.to/k/e9tja56at7t",
+      "buttonText": "Shop Now",
+      "dateAdded": "2026-11-30",
+      "status": "Published",
+      "featured": true,
+      "isNew": true,
+      "sortOrder": null
     }
   ]
 }
