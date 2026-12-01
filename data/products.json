@@ -139,6 +139,42 @@
       "featured": true,
       "isNew": true,
       "sortOrder": null
+    },
+    {
+      "id": "005",
+      "name": "LED Curtain Fairy Lights",
+      "category": "Seasonal Finds",
+      "description": "Warm white LED curtain lights that turn any room into a cozy Christmas dream. Hang them on a window, wall or bed canopy for instant festive magic.",
+      "highlights": [
+        "2 × 2 meters",
+        "Warm white glow",
+        "Battery powered",
+        "Beautiful curtain design"
+      ],
+      "options": {
+        "label": "Details",
+        "values": [
+          "Size — 2 × 2 m",
+          "Light — warm white",
+          "Power — battery powered"
+        ]
+      },
+      "image": "images/products/005-led-curtain-fairy-lights-1.webp",
+      "gallery": [
+        "images/products/005-led-curtain-fairy-lights-2.webp",
+        "images/products/005-led-curtain-fairy-lights-3.webp",
+        "images/products/005-led-curtain-fairy-lights-4.webp",
+        "images/products/005-led-curtain-fairy-lights-5.webp",
+        "images/products/005-led-curtain-fairy-lights-6.webp"
+      ],
+      "imageAlt": "Bedroom with warm white LED curtain fairy lights behind the bed",
+      "affiliateUrl": "https://temu.to/k/eq9t3e649hr",
+      "buttonText": "Shop Now",
+      "dateAdded": "2026-12-01",
+      "status": "Published",
+      "featured": true,
+      "isNew": true,
+      "sortOrder": null
     }
   ]
 }
